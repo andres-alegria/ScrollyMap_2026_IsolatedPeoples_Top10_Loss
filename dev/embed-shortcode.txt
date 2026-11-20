@@ -1,10 +1,10 @@
-Mongabay WordPress embed — full-bleed, one viewport tall
-=========================================================
+Mongabay WordPress embed — the scrolly as the whole story
+==========================================================
 
-Paste this into the post as it stands. The URL is live and public
-(confirmed 27 Oct 2026); see NOTES.md for why it ends "top10l".
+For a post whose body is this embed and nothing else: no paragraphs above it,
+none below. Paste it as it stands; the URL is live and public.
 
-[iframe src="https://scrollymap2026isolatedpeoplestop10l.vercel.app/" title="Forests at the Edge" loading="lazy" scrolling="yes" style="display:block; position:relative; left:50%; width:100vw; max-width:100vw; margin-left:-50vw; margin-right:-50vw; height:100vh; height:100dvh; border:0;"][/iframe]
+[iframe src="https://scrollymap2026isolatedpeoplestop10l.vercel.app/" title="Forests at the Edge" scrolling="yes" style="display:block; position:relative; left:50%; width:100vw; max-width:100vw; margin-left:-50vw; margin-right:-50vw; height:100vh; height:100svh; border:0;"][/iframe]
 
 
 What each part is doing
@@ -15,15 +15,45 @@ position:relative; left:50%; margin-left:-50vw; width:100vw
     pulls the frame out of it to the window edges. body { overflow-x: hidden }
     on the theme means the 100vw child makes no horizontal scrollbar.
 
-height:100vh; height:100dvh
-    Two declarations on purpose. The second wins wherever dvh is supported
-    (iOS 15.4+, every current browser) and tracks the phone's shrinking URL
-    bar; the first is the fallback for anything older. The plugin's own
-    height="500" attribute loses to the inline style.
+height:100vh; height:100svh
+    Two declarations on purpose, vh first as the fallback.
+
+    svh, not vh and not dvh. On a phone 100vh is the viewport with the browser
+    chrome HIDDEN, so a 100vh frame is taller than what can actually be seen
+    and never quite fits. 100svh is the chrome-shown height, so the frame fits
+    whatever the URL bar is doing. dvh would fit too, but it CHANGES as the
+    URL bar hides and shows — and every change resizes the frame, which makes
+    the piece inside re-measure all its scroll triggers mid-scroll. svh holds
+    still.
 
 scrolling="yes"
     The piece is 49 screens tall inside the frame. It has to scroll.
 
-loading="lazy"
-    The piece pulls about 1.8 MB before the reader touches it; no reason to
-    spend that on someone who never reaches the embed.
+No loading="lazy"
+    It was there when the embed sat partway down an article. As the whole
+    story it is the only thing on the page, so there is nothing to defer it
+    behind.
+
+
+The one number to check in the draft post
+-----------------------------------------
+Whatever the theme puts above the post body — site header, headline, byline —
+pushes the frame down by that much, and the reader has to scroll past it once
+before the frame sits flush and fills the screen. After that it stays flush.
+
+Measure it in a draft: open the console on the post and run
+
+    const f = document.querySelector('iframe.iframe-class');
+    Math.round(f.getBoundingClientRect().top + scrollY);
+
+That number is the chrome above the frame. If it is small, leave the shortcode
+alone. If it is large enough to be annoying, two choices:
+
+  - subtract it:  height: calc(100svh - 0px)   <- put the number in
+    which makes the frame fit the space left under a STICKY header. Only do
+    this if the header is actually sticky; if it scrolls away, subtracting
+    leaves a permanent strip of white.
+
+  - ask the web team for the custom-story template. The theme already carries
+    .single-custom-story rules, which is Mongabay's own full-bleed story
+    layout, and it is the right vehicle for a piece that is the whole article.

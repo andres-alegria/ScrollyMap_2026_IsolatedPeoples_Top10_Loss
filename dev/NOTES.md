@@ -1,7 +1,11 @@
 # Embedding this scrolly in a Mongabay post
 
 `embed-shortcode.txt` holds the shortcode. `shortcode-test.html` is a stand-in
-article page for checking it, built from the live theme's CSS.
+post for checking it, built from the live theme's CSS.
+
+**The brief, as of 20 Nov 2026:** the scrolly is the whole story. The post's
+body is the embed and nothing else — no paragraphs above it, none below. That
+is what the shortcode and the harness are now built for.
 
 ## The public URL
 
@@ -26,40 +30,51 @@ box-sizing: border-box }`, `body { overflow-x: hidden }`, the `.container`
 | horizontal scrollbar | none | none |
 | text column beside it | 780 | 349 |
 
+Sized in `svh`, not `vh` or `dvh`. On a phone `100vh` is the chrome-hidden
+height, so the frame would be taller than the screen; `dvh` fits but changes
+as the URL bar hides and shows, and each change resizes the frame and makes
+the piece re-measure its scroll triggers mid-scroll.
+
 The piece inside measures **37,031 px of scroll at a 768 px viewport — 49.2
 screens**. Scrolling past its end chains out into the article as it should:
 with the frame's content at its end, one wheel gesture took the parent page
 from 0 to its own maximum. The reader cannot get stuck in it.
 
-## The thing to know about embedding a scrolly
+## Why the whole-story brief makes this work
 
-A browser gives the wheel to whichever scrollable thing is under the pointer.
-The moment the frame's top edge passes the pointer, the frame starts consuming
-the scroll and **the article behind it stops moving** — so the frame sits
-wherever it happened to be, usually with its lower edge below the fold, for
-the whole 49 screens.
+A browser gives the wheel to whichever scrollable thing sits under the pointer,
+so a frame that scrolls internally starts eating the scroll the moment its top
+edge passes the cursor — while it is still only half on screen. With an article
+running above and below, that is the whole problem with embedding a scrolly:
+the story plays in a half-visible frame for all 49 screens.
 
-Three ways to take that:
+With the embed as the entire body, it mostly dissolves. There is nothing above
+the frame to read, so the reader's first gesture lands on the headline, the
+page scrolls the chrome away, and from then on the frame is flush and fills the
+screen. Measured in the harness: with 196 px of stand-in chrome above it, one
+scroll of 196 px put the frame at top 0, bottom 768, side gaps 0 and 0.
 
-1. **As it stands.** Put the embed as near the top of the post as the layout
-   allows, so there is little above it to push it down. What is above it is
-   what hangs below the fold.
-2. **Give it room.** Change `height:100dvh` to `height:88dvh`. The frame then
-   fits the window from almost any starting position, and the strip of article
-   above and below reads as a frame around the embed rather than as a mistake.
-3. **Don't embed it.** A 49-screen scrolly is a destination, not a figure in a
-   story. Mongabay's own long scrollies run as standalone pages. A teaser card
-   linking out gives the reader the piece at full height with no nested
-   scrolling, which on touch devices is the one case where chaining out is
-   genuinely unreliable.
+What still cannot be done from a shortcode is the proper fix for the
+half-visible case — `pointer-events: none` on the frame until it covers the
+viewport, with the frame `position: sticky` inside a taller wrapper so there is
+a band of scroll where it engages. That needs CSS and a wrapper element, and
+WordPress strips both. Ghost's HTML card would take it; Mongabay's editor will
+not.
 
-(1) is what the shortcode does, since that is what was asked for. (3) is what
-the piece actually wants.
+Scrolling past the end of the piece chains out into the rest of the page as it
+should, which is what lets the reader reach the footer: checked, one wheel
+gesture took the parent from 0 to its own maximum. It works because these
+builds set no `overscroll-behavior` — worth not changing.
 
 ## Still to check in a real post
 
-- Whether the theme has a sticky header. If it does it will cover the top of a
-  100dvh frame, and the height wants reducing by its height.
+- **The chrome above the post body.** `embed-shortcode.txt` has the one-line
+  console snippet that measures it. The harness uses a stand-in 196 px, which
+  is a guess — news.mongabay.com cannot be opened from this machine, so the
+  real number has to come from a draft post.
+- Whether the header is sticky. If it is, the frame wants
+  `calc(100svh - <header>)`; if it scrolls away, subtracting leaves a
+  permanent strip of white.
 - On Windows with classic scrollbars the rightmost ~17 px of a 100vw child is
   clipped by `body { overflow-x: hidden }`. Nothing of this piece's furniture
   sits that close to the right edge, but worth a look in the test post.

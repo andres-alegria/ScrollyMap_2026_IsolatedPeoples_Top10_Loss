@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Stand-in Mongabay article — full-bleed scrolly embed</title>
+<title>Stand-in Mongabay post — the scrolly as the whole story</title>
 <!--
-  A stand-in for a news.mongabay.com post, built from the theme CSS read off
-  the live site (see the WP-embed reference note). It exists to check two
+  A stand-in for a news.mongabay.com post whose body is the embed and nothing
+  else, built from the theme CSS read off the live site. It checks three
   things the shortcode cannot be trusted on by eye:
 
-    1. that the frame really spans the window, with no horizontal scrollbar;
-    2. that a scrollytelling piece still behaves inside a frame that is
-       exactly one viewport tall.
+    1. that the frame spans the window, with no horizontal scrollbar;
+    2. how far the page has to scroll before the frame sits flush against the
+       top of the window — that is the theme chrome above the post body, and
+       it is the one number this layout turns on;
+    3. that the piece still behaves in a frame one viewport tall.
 
-  box-sizing matters here. The real theme sets it globally, and a harness
-  without it puts .inner in the wrong place, so the bleed lands short by the
-  .ph--40 padding and the test passes when the post would not.
+  box-sizing matters. The real theme sets it globally, and a harness without it
+  puts .inner in the wrong place, so the bleed lands short by the .ph--40
+  padding and the test passes when the post would not.
+
+  The chrome below is a stand-in with plausible heights, NOT measured off the
+  live site — news.mongabay.com cannot be opened from here. Measure the real
+  one in a draft post (see NOTES.md) before trusting the number it reports.
 -->
 <style>
   html { box-sizing: border-box; }
@@ -31,19 +37,28 @@
     background: #fff;
   }
 
+  /* ---- stand-in site chrome above the post body ---- */
+  .site-header {
+    height: 72px; display: flex; align-items: center;
+    padding: 0 clamp(20px, 1px + 5vw, 40px);
+    border-bottom: 1px solid #e6e6e6;
+    font-weight: 700; letter-spacing: .02em;
+  }
+  .post-head { padding: 28px clamp(20px, 1px + 5vw, 40px) 24px; }
+  .post-head .inner { width: 100%; max-width: 780px; margin: 0 auto; }
+  .post-head h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
+  .post-head .byline { margin: 0; font-size: 14px; color: #6b7672; }
+
   .container { display: flex; width: 100%; max-width: 1280px; margin: 0 auto; }
   .single { width: 100%; }
-  .ph--40 { padding: 0 clamp(20px, 1px + 5vw, 40px); }
-  .inner { width: 100%; max-width: 780px; margin: 0 auto; }
 
-  h1 { font-size: 2rem; line-height: 1.2; margin: 2rem 0 1rem; }
-  p  { font-size: 16px; line-height: 24px; margin: 0 0 24px; }
+  .site-footer {
+    padding: 48px clamp(20px, 1px + 5vw, 40px);
+    border-top: 1px solid #e6e6e6; color: #6b7672; font-size: 14px;
+  }
 
   /* A ruler pinned to the window, to read the bleed against. */
-  .ruler {
-    position: fixed; inset: 0 auto 0 0; width: 100%;
-    pointer-events: none; z-index: 9;
-  }
+  .ruler { position: fixed; inset: 0 auto 0 0; width: 100%; pointer-events: none; z-index: 9; }
   .ruler::before, .ruler::after {
     content: ''; position: absolute; top: 0; bottom: 0; width: 1px;
     background: rgba(220, 0, 0, .55);
@@ -52,8 +67,9 @@
   .ruler::after  { right: 0; }
   .readout {
     position: fixed; right: 8px; bottom: 8px; z-index: 10;
-    font: 12px/1.4 ui-monospace, monospace;
-    background: #111; color: #fff; padding: 6px 8px; border-radius: 4px;
+    font: 12px/1.5 ui-monospace, monospace;
+    background: #111; color: #fff; padding: 7px 9px; border-radius: 4px;
+    white-space: pre;
   }
 </style>
 </head>
@@ -61,21 +77,20 @@
   <div class="ruler"></div>
   <div class="readout" id="readout">measuring…</div>
 
+  <header class="site-header">MONGABAY</header>
+
+  <div class="post-head">
+    <div class="inner">
+      <h1>Forests at the Edge</h1>
+      <p class="byline">By Latoya Abulu and Aimee Gabay &middot; November 2026</p>
+    </div>
+  </div>
+
   <div class="container">
     <div class="single">
-      <div class="ph--40">
-        <div class="inner">
-          <h1>Stand-in article</h1>
-          <p>Body copy above the embed, in the theme's own 780&nbsp;px column, so the
-          bleed can be read against the column edge. The frame below should reach both
-          red rules, which sit on the window edges.</p>
-          <p>Scroll on. The frame is one viewport tall; the piece inside it scrolls on
-          its own, and when it reaches the end the wheel carries on down this page.</p>
-        </div>
-      </div>
-
-      <!-- EXACTLY what the shortcode produces, including the attributes the
-           plugin adds when they are missing. -->
+      <!-- The post body: the embed and nothing else. EXACTLY what the
+           shortcode produces, including the attributes the plugin adds when
+           they are missing. -->
       <iframe
         src="http://localhost:3004/"
         title="Forests at the Edge"
@@ -84,31 +99,26 @@
         scrolling="yes"
         width="100%"
         height="500"
-        loading="lazy"
-        style="display:block; position:relative; left:50%; width:100vw; max-width:100vw; margin-left:-50vw; margin-right:-50vw; height:100vh; height:100dvh; border:0;"
+        style="display:block; position:relative; left:50%; width:100vw; max-width:100vw; margin-left:-50vw; margin-right:-50vw; height:100vh; height:100svh; border:0;"
       ></iframe>
-
-      <div class="ph--40">
-        <div class="inner">
-          <p>Body copy after the embed. There should be no gap above this paragraph
-          beyond the normal 24&nbsp;px, and no sliver of white to the right of the
-          frame.</p>
-          <p>The story continues here, as it would after any other embed.</p>
-        </div>
-      </div>
     </div>
   </div>
+
+  <footer class="site-footer">Site footer, related stories, and the rest of the page.</footer>
 
 <script>
   const f = document.querySelector('iframe');
   const out = document.getElementById('readout');
   const read = () => {
     const r = f.getBoundingClientRect();
-    const col = document.querySelector('.inner').getBoundingClientRect();
+    const flushAt = Math.round(r.top + scrollY);   // page scroll that puts the
+                                                   // frame's top at the window top
     out.textContent =
-      `window ${innerWidth}x${innerHeight}  frame ${Math.round(r.width)}x${Math.round(r.height)}` +
-      `  left ${Math.round(r.left)}  right-gap ${Math.round(innerWidth - r.right)}` +
-      `  column ${Math.round(col.width)}  h-scroll ${document.documentElement.scrollWidth > innerWidth ? 'YES' : 'no'}`;
+      `window ${innerWidth}x${innerHeight}   frame ${Math.round(r.width)}x${Math.round(r.height)}\n` +
+      `side gaps ${Math.round(r.left)} / ${Math.round(innerWidth - r.right)}` +
+      `   h-scroll ${document.documentElement.scrollWidth > innerWidth ? 'YES' : 'no'}\n` +
+      `chrome above the frame ${flushAt}px   page scrolled ${Math.round(scrollY)}px` +
+      `   frame top now ${Math.round(r.top)}px`;
   };
   addEventListener('resize', read); addEventListener('scroll', read); read();
 </script>
