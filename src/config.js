@@ -28,11 +28,11 @@ export default {
     art: [
       { src: '/intro-art/people-water.webp', left: '0%', top: '10%', width: '24.3%', onMobile: true },
       { src: '/intro-art/house.webp', left: '0%', top: '34%', width: '24.3%', onMobile: true },
-      // Flush to the left edge (the file has no transparent gutter), and lifted
-      // clear of the social icons, which start at 90.8% of the viewport. That
-      // lift means it no longer centres exactly on the "scroll down to
-      // discover" cue at 78.7% — it now sits a little above it. Sized by
-      // height so its vertical placement holds as the window reshapes.
+      // Flush to the left edge (the file has no transparent gutter). It sits a
+      // little above the "scroll down to discover" cue at 78.7% rather than
+      // centred on it: the lift was to clear the intro's social marks, and it
+      // is kept now they are gone because the composition settled around it.
+      // Sized by height so its vertical placement holds as the window reshapes.
       // Listed after `house` so it stacks above the piece immediately overhead.
       { src: '/intro-art/earth-left.webp', left: '0%', top: '60.5%', height: '28.2%' },
       { src: '/intro-art/closeupface.webp', left: '74.4%', top: '5%', width: '12.6%', onMobile: true },

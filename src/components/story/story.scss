@@ -4,8 +4,12 @@
   height: 100%;
 }
 
+// The runway the absolutely-positioned intro is laid over. The intro itself
+// is one screen, so anything past 100vh is empty paper between the "scroll
+// down to discover" cue and the first chapter rising into view. The template
+// shipped 150vh, which left half a screen of nothing after the cue.
 .withIntro {
-  padding-top: 150vh;
+  padding-top: 115vh;                   // adjust the gap after the intro
 }
 
 .withIntro #features {

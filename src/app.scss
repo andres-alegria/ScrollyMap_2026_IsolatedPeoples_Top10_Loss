@@ -305,18 +305,6 @@ a:visited {
   filter: brightness(0) invert(1);
 }
 
-// Intro: stacked at the bottom-left corner, on paper, so knocked back to dark.
-.social-icons--intro {
-  flex-direction: column;
-  gap: 1.4rem;
-  margin: 0 0 1.5rem 1.25rem;
-
-  img {
-    height: 18px;                       // adjust intro mark size
-    width: auto;
-    @extend %mark-on-paper;
-  }
-}
 
 // The floating Mongabay mark sits bottom-right over the content. There is no
 // room for it on a phone — it lands on the last line of the ranked sections —
