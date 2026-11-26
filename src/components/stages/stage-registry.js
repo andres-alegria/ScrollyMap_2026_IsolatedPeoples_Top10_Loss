@@ -15,6 +15,7 @@ import PlainImage from "./PlainImage";
 import AreaReveal from "./AreaReveal";
 import WatchArea from "./WatchArea";
 import WorldLosses from "./WorldLosses";
+import CompanionCard from "./CompanionCard";
 
 export const STAGES = {
   // Horizontal image-strip scroller
@@ -40,4 +41,7 @@ export const STAGES = {
 
   // The closing world map: worst-hit land per country, Robinson projection
   WorldLosses,
+
+  // The hand-off to the companion story, after the last land
+  CompanionCard,
 };

@@ -724,5 +724,57 @@ export default {
       title: 'Isolated tribes in New Guinea',
       description: "<p>Mongabay could not include any lands in New Guinea, which includes the Indonesian half of West Papua and the country of Papua New Guinea, in its assessment due to lack of accurate data, mapping sources and the safety of isolated tribes.</p><p>In West Papua, there are currently between two and 10 \u201Ctruly uncontacted tribal groups\u201D in the rainforests, said Dorince Mehue, an AMAN campaigner for the Papua region.</p><p>Calculating the number of tribes living in voluntary isolation in West Papua is challenging due to geographic difficulties, restricted access for journalists and international humanitarian organizations and surrounding communities deliberately withholding information on isolated tribes to protect them from exploitation or external threats.</p><p>The primary forests they depend on face multiple threats. This threatens the survival and culture of uncontacted tribes in West Papua, according to Mehue.</p><p>\u201CThey face the expansion of extractive industries,\u201D she told Mongabay. \u201COf hundreds of thousands of hectares of customary forests turned into monopolistic oil palm plantations and agribusiness projects. Nickel mining activities on small islands such as Gag Island in Raja Ampat, as well as commercial logging, are clearing primary forests.\u201D</p><p>The ongoing armed conflict, security forces and armed civilian groups have forced thousands of residents of remote villages to flee into the forest, Mehue said.</p>",
     },
+
+    // The hand-off to the companion story. After the last land, before the
+    // credits. The intact piece carries the mirror of this card pointing back
+    // here, so the two stories hand off to each other.
+    {
+      id: 'companion',
+      type: 'stage',
+      stage: 'CompanionCard',
+      // PLACEHOLDER — the intact piece has no deployed address yet (no Vercel
+      // deployment on its repo). Swap this for the published link when there
+      // is one.
+      href: '#companion-story-url-pending',
+      eyebrow: 'The companion story',
+      // PLACEHOLDER — "Where the Forest Holds" is a working title, not the
+      // desk's. If it changes, this is one of the places it has to change.
+      heading: 'Where the Forest Holds',
+      deck: 'Explore the 10 lands inhabited by voluntarily isolated peoples with the '
+          + 'lowest primary forest loss in the humid tropics.',
+      meta: 'Maps and analysis \u00b7 2015\u20132025',
+      cta: 'Explore the interactive',
+      // A collage of the companion story's own intro pieces, arranged the way
+      // that story arranges them: flat halftones overlapping on paper, each
+      // placed in percentages of the box so it holds as the card reshapes.
+      // Their green band is this card's accent, so they need no treatment here.
+      //
+      //   left/right, top/bottom   where the piece sits
+      //   width                    as % of the collage box; height follows
+      //                            the file's own ratio
+      //   order                    later pieces stack over earlier ones
+      //
+      // Re-encoded at about twice the width each is shown at: the card caps at
+      // 58rem, so the art column never exceeds about 387 px. The girl is a
+      // crop of that file rather than the whole of it — at card size the full
+      // tall portrait reads as an abstract stripe instead of a face.
+      //
+      // No photograph credit here, deliberately: these four are credited in
+      // the intact piece (Peter Prokosch / GRID-Arendal via Flickr
+      // CC BY-NC-SA 2.0; Ronald Reategui; Rhett A. Butler for Mongabay;
+      // Sernanp), and the decision on 26 Nov was not to carry credits across
+      // between the two pieces in either direction.
+      art: {
+        ground: '#eceee8',                   // adjust collage ground
+        pieces: [
+          { src: '/companion/intact-canopy.webp', left: '6%',  top: '6%',     width: '64%' },
+          { src: '/companion/intact-river.webp',  left: '33%', bottom: '11%', width: '58%' },
+          { src: '/companion/intact-girl.webp',   left: '4%',  bottom: '9%',  width: '28%' },
+        ],
+        alt: 'A collage from the companion story: rainforest canopy at Yasuní, an '
+           + 'aerial view of the Javari winding through forest, and a close-up of '
+           + 'a Machiguenga girl, printed as halftones and banded in green.',
+      },
+    },
   ],
 };
