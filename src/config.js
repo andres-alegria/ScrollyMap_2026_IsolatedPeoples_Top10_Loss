@@ -10,7 +10,7 @@ export default {
   intro: {
     title: 'Forests at the Edge',
     subtitle:
-      "Tracking forest cover loss across isolated tribal lands worldwide. These are the 10 lands that lost the largest share of their forest.",
+      "Tracking tree cover loss across isolated tribal lands worldwide. These are the 10 lands with the largest share of tree loss in tropical moist forests.",
     date: '0 Nov 2026',
     // The intro collage, assembled from individual elements over the paper
     // ground. Positions are percentages of the viewport and are the knob for
@@ -201,7 +201,7 @@ export default {
       card: true,
       hidden: false,
       title: ' ',
-      description: "<p>The canopy of the Amazon rainforest runs thick in some patches. In others, the forest is shaved down to the root in bright green rectangular chunks, the occasional nude trees left standing.</p><p>Families of voluntarily isolated, or “uncontacted,” Kakataibo people walk these lands in the North and South Kakataibo Indigenous Reserve, Peru, dependent on the forests and rich biodiverse world underneath its canopy for survival — food, shelter and medicine. The area is under threat from <b>illegal loggers, drug trafficking</b> and other illegal activities.</p><p>“These communities are highly vulnerable,” said Julio Cusurichi, an Indigenous Shipibo-Conibo leader and member of the Interethnic Association for the Development of the Peruvian Rainforest (AIDESEP). “Any contact could lead to the death of all these people.”</p><p>The North and South Kakataibo Indigenous Reserve is one of many Indigenous lands, tribal reserves and protected areas around the world designed — either through recognition by states or NGOs — to protect voluntary isolated peoples. Estimates point to around <b>200 groups</b> of people living in voluntary isolation and initial contact, stretching from Brazil to India; some living in defined lands, while others do not.</p><p>Mongabay mapped the Indigenous territories, tribal reserves and protected areas around the world with the confirmed presence of peoples living in voluntary isolation and analyzed forest cover loss in the decade from 2015 to 2025.</p><p>Based on these figures, we ranked:</p><ul class='chapter-list'><li>the lands in humid tropical forests with the most tree cover loss</li><li>the lands per country which saw the most tree cover loss</li></ul>",
+      description: "<p>The canopy of the Amazon rainforest runs thick in some patches. In others, the forest is shaved down to the root in bright green rectangular chunks, the occasional nude trees left standing.</p><p>Families of voluntarily isolated, or “uncontacted,” Kakataibo people walk these lands in the North and South Kakataibo Indigenous Reserve, Peru, dependent on the forests and rich biodiverse world underneath its canopy for survival — food, shelter and medicine. The area is under threat from <b>illegal loggers, drug trafficking</b> and other illegal activities.</p><p>“These communities are highly vulnerable,” said Julio Cusurichi, an Indigenous Shipibo-Conibo leader and member of the Interethnic Association for the Development of the Peruvian Rainforest (AIDESEP). “Any contact could lead to the death of all these people.”</p><p>The North and South Kakataibo Indigenous Reserve is one of many Indigenous lands, tribal reserves and protected areas around the world designed — either through recognition by states or NGOs — to protect voluntary isolated peoples. Estimates point to around <b>200 groups</b> of people living in voluntary isolation and initial contact, stretching from Brazil to India; some living in defined lands, while others do not.</p><p>Mongabay mapped the Indigenous territories, tribal reserves and protected areas around the world with the confirmed presence of peoples living in voluntary isolation and analyzed forest cover loss in the decade from 2015 to 2025.</p><p>Based on these figures, we ranked:</p><ul class='chapter-list'><li>the lands with the most tree cover loss in tropical moist broadleaf forests</li><li>the lands per country which saw the most tree cover loss</li></ul>",
       // No `location` here on purpose. The camera for these chapters belongs
       // to `globe` above, and only to that. A `location` makes the template
       // fly the map on chapter enter — to the same centre, but at the bare
@@ -299,7 +299,7 @@ export default {
       displayText: true,
       hidden: false,
       title: ' ',
-      description: "<p>Below are the <b>10 lands in tropical moist forests</b> with the largest share of forest lost. This ranking, with rates of detection accuracy, is approximate.</p>",
+      description: "<p>Below are the <b>10 lands</b> with the largest share of tree cover loss in tropical moist forests. This ranking, with rates of detection accuracy, is approximate.</p>",
       onChapterEnter: [],
       onChapterExit: [],
     },
@@ -743,7 +743,7 @@ export default {
       deck: 'Explore the 10 lands inhabited by voluntarily isolated peoples with the '
           + 'lowest primary forest loss in the humid tropics.',
       meta: 'Maps and analysis \u00b7 2015\u20132025',
-      cta: 'Explore the interactive',
+      cta: 'Explore the interactive story',
       // A collage of the companion story's own intro pieces, arranged the way
       // that story arranges them: flat halftones overlapping on paper, each
       // placed in percentages of the box so it holds as the card reshapes.
