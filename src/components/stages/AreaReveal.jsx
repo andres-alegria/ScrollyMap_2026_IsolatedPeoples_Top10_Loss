@@ -135,8 +135,16 @@ const AreaReveal = ({
       start: 'top bottom+=120%',
       once: true,
       onEnter: () => {
+        // Ask for the same candidate the <img> below will pick. A bare `src`
+        // always fetched the full-size file, so every screen that shows the
+        // 800 px copy downloaded both: 5.7 MB over the ten areas, never shown.
+        // srcset and sizes go on before src, or the fetch starts without them.
         [panels.loss, panels.extent].forEach((src) => {
-          if (src) { const im = new Image(); im.src = src; }
+          if (!src) return;
+          const im = new Image();
+          im.sizes = PANEL_SIZES;
+          im.srcset = panelSrcSet(src, PANEL_W);
+          im.src = src;
         });
       },
     });
