@@ -24,6 +24,7 @@ import './WatchArea.css';
 const WatchArea = ({
   panel,
   panelAlt = '',
+  panelSize = [],
   scale = {},
   locator,
   legend = [],
@@ -36,6 +37,10 @@ const WatchArea = ({
   // and folds into the chapter object, so it never arrives as a prop of its
   // own however it is written in config.js. Read from both.
   const keys = (chapter.legend && chapter.legend.length ? chapter.legend : legend) || [];
+  // With the file's pixel size known, the frame can take its final size before
+  // the picture arrives (see .watch-section__frame--sized). Without it the
+  // frame shrink-wraps the picture as before.
+  const sized = panelSize[0] > 0 && panelSize[1] > 0;
 
   return (
     <section className="watch-section">
@@ -55,12 +60,19 @@ const WatchArea = ({
 
       <div className="watch-section__aside">
         <figure className="watch-section__panel">
-          <div className="watch-section__frame">
+          <div
+            className={`watch-section__frame${sized ? ' watch-section__frame--sized' : ''}`}
+            style={sized ? { '--panel-ratio': panelSize[0] / panelSize[1] } : undefined}
+          >
             <img
               className="watch-section__img"
               src={panel}
               srcSet={panelSrcSet(panel, 1600)}
               sizes="(max-width: 999px) 92vw, 620px"
+              // The file's pixel size (config: panelSize): the proportions
+              // the browser needs to hold the picture's place.
+              width={sized ? panelSize[0] : undefined}
+              height={sized ? panelSize[1] : undefined}
               alt={panelAlt ? t(panelAlt) : ''}
               loading="lazy"
               decoding="async"

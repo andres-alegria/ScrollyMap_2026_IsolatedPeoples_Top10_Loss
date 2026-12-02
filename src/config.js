@@ -695,6 +695,8 @@ export default {
       type: 'stage',
       stage: 'WatchArea',
       panel: '/panels/halmahera_extent.webp',
+      // pixel size of the panel file: reserves its place while it loads
+      panelSize: [1600, 1600],
       panelAlt: 'Satellite-derived map of forest remaining in 2025 on Halmahera, Indonesia, with roads marked and the mapped extent of lands used by O\u2019 Hongana Manyawa people outlined',
       // box, locator and scale come from render_panels_watch.py
       scale: { n: 20, kmFrac: 0.1504, miFrac: 0.242 },
@@ -716,6 +718,8 @@ export default {
       type: 'stage',
       stage: 'WatchArea',
       panel: '/panels/new_guinea_extent.webp',
+      // pixel size of the panel file: reserves its place while it loads
+      panelSize: [1600, 838],
       panelAlt: 'Satellite-derived map of forest remaining in 2025 across New Guinea, with roads marked and the border between Indonesia and Papua New Guinea shown',
       scale: { n: 400, kmFrac: 0.1719, miFrac: 0.2767 },
       locator: [140.5, -5.5],

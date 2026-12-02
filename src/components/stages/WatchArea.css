@@ -99,6 +99,21 @@
   max-height: 58vh;                                /* adjust tallest panel */
 }
 
+/* With the panel's pixel size known (config: panelSize) the frame works out
+   the same box from the proportions alone, so the picture's place is held
+   before the file arrives: as wide as the column allows, but never so wide
+   that its height would pass the 58vh cap above. Shrink-wrapping could only
+   do that once the picture was in — until then the frame was 0 px tall, and on
+   a narrow screen, where the map sits above the copy, the copy jumped down by
+   the picture's height when it landed. */
+.watch-section__frame--sized {
+  width: min(100%, calc(58vh * var(--panel-ratio)));  /* adjust tallest panel, with max-height above */
+}
+
+.watch-section__frame--sized .watch-section__img {
+  width: 100%;
+}
+
 /* Key for the layers the raster alone cannot name. Top-left, opposite the
    scale bar and the locator globe, which hold the other two corners. */
 .watch-legend {

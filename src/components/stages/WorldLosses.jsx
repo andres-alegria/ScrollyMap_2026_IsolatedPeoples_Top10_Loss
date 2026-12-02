@@ -84,6 +84,11 @@ const WorldLosses = ({
             // downloading that.
             srcSet={panelSrcSet(panel, 2600, [800, 1600])}
             sizes="(max-width: 900px) 90vw, min(92vw, 1600px)"
+            // The picture's own proportions, so the browser holds its place
+            // before the file arrives. Without them the frame was 0 px tall
+            // until then and everything below jumped down when it landed.
+            width={W}
+            height={H}
             alt={panelAlt ? t(panelAlt) : ''}
             loading="lazy"
             decoding="async"
