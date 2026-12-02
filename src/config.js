@@ -331,7 +331,9 @@ export default {
         center: [-62.0, -12.0], zoom: 1.18,
         // with the 160px lead (see the note above globeWindows)
         start: 'top bottom+=160', end: 'top 80%+=160',
-        legend: 'The 10 lands with the largest share of forest lost',
+        // No `legend`: this globe carries no caption. The line before it has
+        // just said what the ten dots are. Add a `legend` string here, and the
+        // same one on Top 10 below, to bring the caption back.
         layers: { centroids: 0, 'centroids-label': 0, 'centroids top 10': 0,
                   'ranked-ten': 0.9, 'chapter-focus': 0 },
       },
@@ -355,9 +357,9 @@ export default {
       globe: {
         // the territory's own centroid, the same point its locator globe marks
         center: [-60.439372, 0.050421],
-        // same caption as the beat before: without it the midpoint swap
-        // blanks the bar while the globe is still on screen
-        legend: 'The 10 lands with the largest share of forest lost',
+        // No `legend`, like the beat before. The two have to match: a caption
+        // on only one of them would appear or vanish at the midpoint of this
+        // move, while the globe is still on screen.
         zoom: 5,                             // adjust closing zoom depth
         pitch: 45,                           // adjust closing tilt
         bearing: -25,                        // adjust closing rotation
