@@ -68,8 +68,8 @@ export default {
 
 
 
-  // Globe atmosphere. space-color is matched to the paper texture in
-  // src/assets/background-image.jpg so the sphere reads as sitting on the
+  // Globe atmosphere. space-color is matched to the page's paper texture
+  // (src/assets/paper-grain.jpg) so the sphere reads as sitting on the
   // page rather than floating in Mapbox's default starfield.
   // The globe leaves and comes back. It goes out across chapter four's bottom
   // edge, so the hand-off line in chapter five has the screen to itself, then

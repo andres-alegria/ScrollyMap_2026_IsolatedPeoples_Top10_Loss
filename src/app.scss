@@ -13,6 +13,19 @@
   --ink-mute: #6b7672;                        /* adjust tertiary / furniture colour */
 }
 
+// Every <section> in the piece: the ranked areas, the world map, the two
+// lands-to-watch chapters and the credits.
+//
+// This rule used to arrive by accident, from the stylesheet of a gallery stage
+// the piece never used, which styled the bare element. The layout was tuned
+// with it in force, so it is kept word for word now that the gallery is gone.
+// Each component's own class overrides it where it sets these properties.
+section {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
 body {
   margin: 0;
   padding: 0;

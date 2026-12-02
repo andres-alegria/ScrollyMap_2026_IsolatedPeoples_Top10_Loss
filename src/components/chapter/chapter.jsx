@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { Waypoint } from 'react-waypoint';
 import LegendIcon from '../icons/legend-icon';
 import { STAGES } from "../stages/stage-registry";
-import useLineSplit from './use-line-split';
 
 
   
@@ -91,7 +90,6 @@ function Chapter({
   currentChapterId,
   legend,
   sources,
-  splitLines,
   card,
   displayText,
   globeOnly,
@@ -187,9 +185,6 @@ const StageComponent = isStage ? STAGES[stage] : null;
     setCurrentAction('leave');
   };
 
-  const descriptionRef = useRef(null);
-  useLineSplit(descriptionRef, splitLines);
-
   const chapterRef = useRef(null);
   const chapterHeight = chapterRef.current?.offsetHeight;
   // Add some marging to the chapter if it's too small so it works correctly with the scrolling
@@ -245,8 +240,7 @@ const StageComponent = isStage ? STAGES[stage] : null;
               breaking the block apart. */}
           {description && (
             <div
-              ref={descriptionRef}
-              className={cx("chapter-copy text-base leading-6", splitLines && "split-lines")}
+              className="chapter-copy text-base leading-6"
               dangerouslySetInnerHTML={{ __html: t(description) }}
             />
           )}

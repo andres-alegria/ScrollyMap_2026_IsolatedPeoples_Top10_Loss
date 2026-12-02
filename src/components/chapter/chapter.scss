@@ -99,18 +99,6 @@
 .m-right-chapter {
   margin-right: 5vw;
 }
-// Copy revealed line by line (see use-line-split.js). It starts hidden so the
-// unsplit block never flashes before the split runs; the hook sets opacity to 1
-// once the fonts have settled, including when it bails out of animating.
-.split-lines {
-  opacity: 0;
-}
-
-.split-lines .line,
-.split-lines .line * {
-  will-change: transform;
-}
-
 // A full-bleed band of paper has to be opaque: the template's active/inactive
 // fade would let the globe show straight through it, which reads as a bug
 // rather than as a transition. These chapters sit out that fade entirely.
