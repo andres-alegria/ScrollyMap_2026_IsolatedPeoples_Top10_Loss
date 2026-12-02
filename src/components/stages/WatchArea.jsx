@@ -1,5 +1,4 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import { panelSrcSet } from './panel-srcset';
 import ScaleBar from './ScaleBar';
 import LocatorGlobe from './LocatorGlobe';
@@ -31,7 +30,6 @@ const WatchArea = ({
   caption,
   chapter = {},
 }) => {
-  const { t } = useTranslation();
   const { title, description } = chapter;
   // `legend` is one of the keys the Chapter wrapper pulls out of the config
   // and folds into the chapter object, so it never arrives as a prop of its
@@ -46,14 +44,14 @@ const WatchArea = ({
     <section className="watch-section">
       <div className="watch-section__copy">
         {title && title.trim() && (
-          <h3 className="watch-section__title font-lora">{t(title)}</h3>
+          <h3 className="watch-section__title font-lora">{title}</h3>
         )}
         {/* A div, not a p: the copy is several paragraphs and a pull quote,
             which the parser would hoist straight out of an enclosing p. */}
         {description && (
           <div
             className="watch-section__text"
-            dangerouslySetInnerHTML={{ __html: t(description) }}
+            dangerouslySetInnerHTML={{ __html: description }}
           />
         )}
       </div>
@@ -73,7 +71,7 @@ const WatchArea = ({
               // the browser needs to hold the picture's place.
               width={sized ? panelSize[0] : undefined}
               height={sized ? panelSize[1] : undefined}
-              alt={panelAlt ? t(panelAlt) : ''}
+              alt={panelAlt || ''}
               loading="lazy"
               decoding="async"
             />
@@ -96,7 +94,7 @@ const WatchArea = ({
                         ? { background: `${item.color}3b`, borderColor: item.color }
                         : { background: item.color }}
                     />
-                    {t(item.label)}
+                    {item.label}
                   </li>
                 ))}
               </ul>
@@ -105,7 +103,7 @@ const WatchArea = ({
             {locator && <LocatorGlobe center={locator} />}
           </div>
           {caption && (
-            <figcaption className="watch-section__caption">{t(caption)}</figcaption>
+            <figcaption className="watch-section__caption">{caption}</figcaption>
           )}
         </figure>
       </div>

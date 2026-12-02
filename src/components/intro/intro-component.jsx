@@ -3,10 +3,8 @@ import './intro.scss';
 import IntroArt from '../intro-art/intro-art';
 import Mouse from './mouse-icon';
 import Arrow from './arrow-icon';
-import { useTranslation } from 'react-i18next';
 
 const Intro = ({ title, subtitle, date, art = [], height }) => {
-  const { t } = useTranslation();
   const heightStyle = height ? { height: `${height}px` } : undefined;
   // adjust intro separator colour here
   const separatorClasses = 'h-px bg-black block flex-1 opacity-25';
@@ -18,14 +16,14 @@ const Intro = ({ title, subtitle, date, art = [], height }) => {
         style={heightStyle}
       >
         <div className="container max-w-xl text-black text-center mb-10">
-          <h1 className="title font-lora mb-10">{t(title)}</h1>
-          <h2 className="intro__subtitle text-lg font-regular">{t(subtitle)}</h2>
+          <h1 className="title font-lora mb-10">{title}</h1>
+          <h2 className="intro__subtitle text-lg font-regular">{subtitle}</h2>
         </div>
         <div className="container max-w-xl text-black">
           {date && (
             <div className="text-xs font-bold text-black flex items-center mb-6">
               <span className={separatorClasses} />
-              <span className="font-bold uppercase px-1">{`${t('Published')} ${t(date)}`}</span>
+              <span className="font-bold uppercase px-1">{`Published ${date}`}</span>
               <span className={separatorClasses} />
             </div>
           )}
@@ -36,7 +34,7 @@ const Intro = ({ title, subtitle, date, art = [], height }) => {
             <Arrow className="arrow-animate opacity-75 fill-current w-3 mb-1/2" />
             <Arrow className="arrow-animate opacity-75 fill-current w-3" />
           </div>
-          {t('scroll down to discover')}
+          scroll down to discover
         </div>
       </div>
     </div>

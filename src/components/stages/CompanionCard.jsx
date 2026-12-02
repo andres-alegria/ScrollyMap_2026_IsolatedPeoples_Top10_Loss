@@ -1,5 +1,4 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import './CompanionCard.css';
 
 /**
@@ -43,8 +42,7 @@ const CompanionCard = ({
   cta = '',
   art = {},
 }) => {
-  const { t } = useTranslation();
-  const tr = (s) => (s ? t(s) : '');
+  const tr = (s) => s || '';
 
   return (
     <div className="companion">

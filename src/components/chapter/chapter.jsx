@@ -1,7 +1,6 @@
 import React, { useRef } from 'react';
 import cx from 'classnames';
 import './chapter.scss';
-import { useTranslation } from 'react-i18next';
 import { Waypoint } from 'react-waypoint';
 import LegendIcon from '../icons/legend-icon';
 import { STAGES } from "../stages/stage-registry";
@@ -103,7 +102,6 @@ function Chapter({
  const isStage = type === "stage" && stage;
 const StageComponent = isStage ? STAGES[stage] : null;
  
-  const { t } = useTranslation();
 
 
 
@@ -133,8 +131,8 @@ const StageComponent = isStage ? STAGES[stage] : null;
             'absolute top-0 mt-1 p-1 flex uppercase tracking-wider bg-black bg-opacity-50 text-white text-xs'
           }
         >
-          <div className="flex mr-1">{t(img.title)}</div>-
-          <div className="font-bold ml-1">{t(img.author)}</div>
+          <div className="flex mr-1">{img.title}</div>-
+          <div className="font-bold ml-1">{img.author}</div>
         </figcaption>
       )}
     </figure>
@@ -149,7 +147,7 @@ const StageComponent = isStage ? STAGES[stage] : null;
           {l.icon ? (
             <LegendIcon icon={l.icon} />
           ) : l.symbol === 'line' ? (
-            <svg width="28" height="16" aria-hidden="true" style={{ marginRight: 16 }} role="img" aria-label={t(l.title)}>
+            <svg width="28" height="16" aria-hidden="true" style={{ marginRight: 16 }} role="img" aria-label={l.title}>
               <line
                 x1="0" y1="8" x2="28" y2="8"
                 stroke={l.color}
@@ -168,11 +166,11 @@ const StageComponent = isStage ? STAGES[stage] : null;
               }}
             />
           )}
-          <span>{t(l.title)}</span>
+          <span>{l.title}</span>
         </div>
       );
     })}
-    {sources && <div className="ml-12">{t('Sources')}: {t(sources)}</div>}
+    {sources && <div className="ml-12">Sources: {sources}</div>}
   </div>
 );
 
@@ -234,14 +232,14 @@ const StageComponent = isStage ? STAGES[stage] : null;
           centre in the chapters that centre it. */}
       {(title || description) && (
         <div className="text-base leading-6">
-          {title && title.trim() && <h3 className="font-lora text-2xl leading-8 pb-4">{t(title)}</h3>}
+          {title && title.trim() && <h3 className="font-lora text-2xl leading-8 pb-4">{title}</h3>}
           {/* A div, not a p: the intro copy is several paragraphs and the
               parser would hoist a nested <p> straight out of an enclosing one,
               breaking the block apart. */}
           {description && (
             <div
               className="chapter-copy text-base leading-6"
-              dangerouslySetInnerHTML={{ __html: t(description) }}
+              dangerouslySetInnerHTML={{ __html: description }}
             />
           )}
         </div>

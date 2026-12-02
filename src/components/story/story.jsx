@@ -5,19 +5,17 @@ import Credits from '../credits/credits';
 import SocialIcons from '../social-icons/social-icons';
 import Logos from '../logos/logos';
 import AreaMenu from '../area-menu/area-menu';
-import { useTranslation } from 'react-i18next';
 import './story.scss';
 
 const Story = ({ title, subtitle, byline, theme, chapters, alignment, currentChapterId, footer, credits, social, logos, hasIntro, setCurrentChapter, setCurrentAction, panelLabels }) => {
-  const { t } = useTranslation();
 
   return (
     <div id="story" className={cx({ "withIntro": hasIntro })}>
       {title && (
         <div id="header" className={theme}>
-          <h1>{t(title)}</h1>
-          {subtitle && <h2>{t(subtitle)}</h2>}
-          {byline && <p>{t(byline)}</p>}
+          <h1>{title}</h1>
+          {subtitle && <h2>{subtitle}</h2>}
+          {byline && <p>{byline}</p>}
         </div>
       )}
       {/* NOT a flex container: ScrollTrigger pins insert a pin-spacer, and as a
@@ -56,7 +54,7 @@ const Story = ({ title, subtitle, byline, theme, chapters, alignment, currentCha
           dark strip the fixed logo sits on, so it renders whether or not there
           is any text left to put in it. */}
       <div id="footer" className={`footer-${theme} p-4 pb-16 w-full text-center text-base`}>
-        {footer && <p>{t(footer)}</p>}
+        {footer && <p>{footer}</p>}
         <div className="footer__row">
           <SocialIcons social={social} className="social-icons--footer" />
           <Logos logos={logos} inline />

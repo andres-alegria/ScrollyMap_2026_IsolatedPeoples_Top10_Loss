@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useTranslation } from 'react-i18next';
 import { panelSrcSet } from './panel-srcset';
 import ScaleBar from './ScaleBar';
 import LocatorGlobe from './LocatorGlobe';
@@ -67,7 +66,6 @@ const AreaReveal = ({
   timings = {},
   dwell = 2.6,          // adjust: extra screen-heights each section holds
 }) => {
-  const { t } = useTranslation();
   const { rank, title, description } = chapter;
   const sectionRef = useRef(null);
   const frameRef = useRef(null);
@@ -196,8 +194,8 @@ const AreaReveal = ({
     <section className="area-section" ref={sectionRef}>
       <h3 className="area-section__title font-lora">
         {rank && <span className="area-section__rank">{rank}</span>}
-        <span className="area-section__name">{t(title || '')}</span>
-        {place && <span className="area-section__place">({t(place)})</span>}
+        <span className="area-section__name">{title || ''}</span>
+        {place && <span className="area-section__place">({place})</span>}
       </h3>
 
       <div className="area-section__body">
@@ -247,7 +245,7 @@ const AreaReveal = ({
               enclosing p. */}
           {description && (
             <div className="area-section__text"
-                 dangerouslySetInnerHTML={{ __html: t(description) }} />
+                 dangerouslySetInnerHTML={{ __html: description }} />
           )}
         </div>
       </div>

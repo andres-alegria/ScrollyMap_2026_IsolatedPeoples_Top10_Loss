@@ -1,7 +1,6 @@
 import React, {
   forwardRef, useCallback, useImperativeHandle, useLayoutEffect, useRef,
 } from 'react';
-import { useTranslation } from 'react-i18next';
 import './BeatIndicator.css';
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -36,7 +35,6 @@ const mixHex = (a, b, t) => {
  * snapping between beats.
  */
 const BeatIndicator = forwardRef(({ beats = [], note, idleColor = '#6b7672' }, ref) => {
-  const { t } = useTranslation();
   const trackRef = useRef(null);
   const boxRef = useRef(null);
   const itemRefs = useRef([]);
@@ -112,11 +110,11 @@ const BeatIndicator = forwardRef(({ beats = [], note, idleColor = '#6b7672' }, r
             className="beatind__item"
             ref={(el) => { itemRefs.current[i] = el; }}
           >
-            {t(b.label)}
+            {b.label}
           </span>
         ))}
       </div>
-      {note && <p className="beatind__note">{t(note)}</p>}
+      {note && <p className="beatind__note">{note}</p>}
     </div>
   );
 });

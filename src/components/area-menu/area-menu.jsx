@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import cx from 'classnames';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useTranslation } from 'react-i18next';
 import './area-menu.scss';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,7 +16,6 @@ gsap.registerPlugin(ScrollTrigger);
  * `items` come from the chapters carrying an `areaId`, in config order.
  */
 const AreaMenu = ({ items = [], showAfter, hideAt }) => {
-  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [currentId, setCurrentId] = useState(null);
   const barRef = useRef(null);
@@ -113,7 +111,7 @@ const AreaMenu = ({ items = [], showAfter, hideAt }) => {
     <nav
       ref={barRef}
       className={cx('area-menu', visible && 'area-menu--visible')}
-      aria-label={t('Jump to a territory')}
+      aria-label="Jump to a territory"
       aria-hidden={!visible}
     >
       {/* Jumping rather than smooth-scrolling, for the same reason the credits
@@ -124,9 +122,9 @@ const AreaMenu = ({ items = [], showAfter, hideAt }) => {
         className="area-menu__back"
         onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })}
         tabIndex={visible ? 0 : -1}
-        title={t('Back to the start')}
+        title="Back to the start"
       >
-        {t('Back to the start')}
+        Back to the start
       </button>
 
       <ul className="area-menu__list">
@@ -137,13 +135,13 @@ const AreaMenu = ({ items = [], showAfter, hideAt }) => {
               className={cx('area-menu__item', it.id === currentId && 'is-current')}
               onClick={() => goTo(it.id)}
               tabIndex={visible ? 0 : -1}
-              title={`${it.rank} ${t(it.title)} — ${t(it.country)}`}
-              aria-label={`${it.rank} ${t(it.title)}, ${t(it.country)}`}
+              title={`${it.rank} ${it.title} — ${it.country}`}
+              aria-label={`${it.rank} ${it.title}, ${it.country}`}
             >
               <span className="area-menu__rank">{it.rank}</span>
               <span className="area-menu__label">
-                <span className="area-menu__name">{t(it.menuName || it.title)}</span>
-                <span className="area-menu__country">{t(it.country)}</span>
+                <span className="area-menu__name">{it.menuName || it.title}</span>
+                <span className="area-menu__country">{it.country}</span>
               </span>
             </button>
           </li>

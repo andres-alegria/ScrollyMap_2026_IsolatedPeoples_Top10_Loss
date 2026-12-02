@@ -1,6 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import cx from 'classnames';
-import { useTranslation } from 'react-i18next';
 import { panelSrcSet } from './panel-srcset';
 import './WorldLosses.css';
 
@@ -13,7 +12,7 @@ import './WorldLosses.css';
  * is drawn here instead of baked into it is everything made of type: the dots,
  * their leader lines and their labels, as an SVG laid over the image in the
  * image's own pixel units. Type that stays type can be read by a screen
- * reader, translated with the rest of the piece, and kept crisp at any size.
+ * reader and kept crisp at any size.
  *
  * Seven of the nine lands sit inside eight per cent of the map's width, so the
  * labels cannot be placed by rule — each one's position is given in config,
@@ -41,7 +40,6 @@ const WorldLosses = ({
   lands = [],
   chapter = {},
 }) => {
-  const { t } = useTranslation();
   const { title, description } = chapter;
   const [W, H] = viewBox;
   const [open, setOpen] = useState(null);
@@ -64,12 +62,12 @@ const WorldLosses = ({
     <section className="world-section">
       <div className="world-section__head">
         {title && title.trim() && (
-          <h3 className="world-section__title font-lora">{t(title)}</h3>
+          <h3 className="world-section__title font-lora">{title}</h3>
         )}
         {description && (
           <div
             className="world-section__lede"
-            dangerouslySetInnerHTML={{ __html: t(description) }}
+            dangerouslySetInnerHTML={{ __html: description }}
           />
         )}
       </div>
@@ -89,7 +87,7 @@ const WorldLosses = ({
             // until then and everything below jumped down when it landed.
             width={W}
             height={H}
-            alt={panelAlt ? t(panelAlt) : ''}
+            alt={panelAlt || ''}
             loading="lazy"
             decoding="async"
           />
@@ -142,7 +140,7 @@ const WorldLosses = ({
                   className="world-overlay__hit"
                   tabIndex={0}
                   role="button"
-                  aria-label={`${t(d.land)}, ${t(d.country)}. Main driver of loss: ${t(d.driver)}. ${fireLine(d)}`}
+                  aria-label={`${d.land}, ${d.country}. Main driver of loss: ${d.driver}. ${fireLine(d)}`}
                   // mouseover/mouseout, not enter/leave: React synthesises
                   // the enter/leave pair from these two and a relatedTarget,
                   // and that synthesis does not survive an SVG <g> in every
@@ -193,11 +191,11 @@ const WorldLosses = ({
                       dy={i === 0 ? 0 : 30}
                       className="world-overlay__name"
                     >
-                      {t(line)}
+                      {line}
                     </tspan>
                   ))}
                   <tspan x={d.lx * W} dy="30" className="world-overlay__place">
-                    {t(d.country)}
+                    {d.country}
                   </tspan>
                   <tspan className="world-overlay__loss">
                     {'  '}
@@ -230,7 +228,7 @@ const WorldLosses = ({
               >
                 <p className="world-popup__row">
                   <span className="world-popup__key">Main driver</span>
-                  {t(d.driver)}
+                  {d.driver}
                 </p>
                 <p className="world-popup__row">{fireLine(d)}</p>
               </div>
@@ -243,13 +241,13 @@ const WorldLosses = ({
         <ol className="world-section__list">
           {lands.map((d) => (
             <li key={d.country} className="world-section__row">
-              <span className="world-section__name">{t(d.land)}</span>
+              <span className="world-section__name">{d.land}</span>
               <span className="world-section__loss">{fmt(d.loss)} ha</span>
-              <span className="world-section__place">{t(d.country)}</span>
+              <span className="world-section__place">{d.country}</span>
               {/* What the desktop reader gets on hover. There is nothing to
                   hover on a phone, so it is simply written out. */}
               <span className="world-section__facts">
-                Main driver: {t(d.driver)}. {fireLine(d)}.
+                Main driver: {d.driver}. {fireLine(d)}.
               </span>
             </li>
           ))}

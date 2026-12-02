@@ -1,5 +1,4 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import './credits.scss';
 
 /**
@@ -9,7 +8,6 @@ import './credits.scss';
  * Content lives in config.js under `credits`.
  */
 const Credits = ({ credits }) => {
-  const { t } = useTranslation();
   if (!credits) return null;
   const { title, backToStart, people = [], sourcesTitle, sources } = credits;
 
@@ -25,20 +23,20 @@ const Credits = ({ credits }) => {
             // whipped through on the way past.
             onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })}
           >
-            {t(backToStart)}
+            {backToStart}
           </button>
         </div>
       )}
 
       <div className="credits__inner">
-        {title && <h2 className="credits__title">{t(title)}</h2>}
+        {title && <h2 className="credits__title">{title}</h2>}
 
         {people.length > 0 && (
           <dl className="credits__list">
             {people.map((p) => (
               <div className="credits__row" key={`${p.role}-${p.name}`}>
-                <dt className="credits__role">{t(p.role)}</dt>
-                <dd className="credits__name">{t(p.name)}</dd>
+                <dt className="credits__role">{p.role}</dt>
+                <dd className="credits__name">{p.name}</dd>
               </div>
             ))}
           </dl>
@@ -46,10 +44,10 @@ const Credits = ({ credits }) => {
 
         {sources && (
           <>
-            {sourcesTitle && <h3 className="credits__subtitle">{t(sourcesTitle)}</h3>}
+            {sourcesTitle && <h3 className="credits__subtitle">{sourcesTitle}</h3>}
             <p
               className="credits__sources"
-              dangerouslySetInnerHTML={{ __html: t(sources) }}
+              dangerouslySetInnerHTML={{ __html: sources }}
             />
           </>
         )}
