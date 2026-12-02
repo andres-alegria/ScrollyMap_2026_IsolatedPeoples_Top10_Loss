@@ -69,7 +69,6 @@ const AreaReveal = ({
 }) => {
   const { t } = useTranslation();
   const { rank, title, description } = chapter;
-  const first = rank === '#10';          // the area the countdown opens on
   const sectionRef = useRef(null);
   const frameRef = useRef(null);
   const extentRef = useRef(null);
@@ -204,20 +203,20 @@ const AreaReveal = ({
       <div className="area-section__body">
         <div className="area-section__panel">
           <div className="area-reveal__frame" ref={frameRef}>
-            {/* The countdown opens at #10, so that is the one area whose
-                panels have to be there the moment the reader arrives. The
-                other nine were being fetched at the same time — 5.6 MB of
-                imagery for areas the reader had not reached, competing with
-                the intro for a narrow connection. They load on approach
-                instead; the sticky section is several screens tall, so the
-                browser has a long run-up to fetch them in. */}
+            {/* Every area loads on approach, #10 included. All ten were once
+                fetched at page load: 5.6 MB of imagery for areas the reader
+                had not reached, competing with the intro for a narrow
+                connection. #10 then stayed eager as the one the countdown
+                opens on, but it sits nine screens down, and its two panels
+                were still racing the map library on a phone. The fetch above
+                starts 1.2 screens ahead of every section, this one too. */}
             <img
               className="area-reveal__img"
               src={panels.loss}
               srcSet={panelSrcSet(panels.loss, PANEL_W)}
               sizes={PANEL_SIZES}
               alt=""
-              loading={first ? 'eager' : 'lazy'}
+              loading="lazy"
               decoding="async"
             />
             <img
@@ -227,7 +226,7 @@ const AreaReveal = ({
               srcSet={panelSrcSet(panels.extent, PANEL_W)}
               sizes={PANEL_SIZES}
               alt=""
-              loading={first ? 'eager' : 'lazy'}
+              loading="lazy"
               decoding="async"
               style={{ opacity: 0 }}
             />

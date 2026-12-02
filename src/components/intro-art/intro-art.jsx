@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import cx from 'classnames';
 import gsap from 'gsap';
 import './intro-art.scss';
@@ -15,8 +15,26 @@ import './intro-art.scss';
  * Layout lives in config.js under `intro.art` as percentages of the viewport,
  * which is what makes it adjustable without touching this file.
  */
+
+// The breakpoint below which intro-art.scss hides every piece not flagged
+// `onMobile`. Keep the two in step.
+const NARROW = '(max-width: 820px)';      // adjust with the stylesheet's breakpoint
+
 const IntroArt = ({ elements = [] }) => {
   const rootRef = useRef(null);
+
+  // A hidden <img> is still downloaded. On a narrow screen five of the eight
+  // pieces are display:none, and a phone fetched all of them anyway: 420 KB it
+  // never showed, in the same seconds as the map library. The elements stay in
+  // the page, so the entrance below staggers exactly as before; they are only
+  // given no address until the screen is wide enough to show them.
+  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW);
+    const onChange = () => setNarrow(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -77,7 +95,7 @@ const IntroArt = ({ elements = [] }) => {
         <img
           key={el.src}
           className={cx('intro-art__piece', el.onMobile && 'intro-art__piece--mobile')}
-          src={el.src}
+          src={narrow && !el.onMobile ? undefined : el.src}
           alt=""
           data-left={el.right !== undefined ? 100 - parseFloat(el.right) : parseFloat(el.left)}
           // custom properties rather than direct left/top/width, so the mobile
