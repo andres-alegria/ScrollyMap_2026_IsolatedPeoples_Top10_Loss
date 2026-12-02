@@ -34,6 +34,10 @@ const Story = ({ title, subtitle, byline, theme, chapters, alignment, currentCha
                          menuName: c.menuName, country: c.country }))}
         showAfter="chapter 06"
         hideAt="chapter 07"
+        // Arrives and withdraws 160px of scroll before those two edges. That
+        // is the timing the bar was tuned with; see the note on the 160px
+        // lead above globeWindows in config.js.
+        lead={160}                               // adjust the bar's lead here
       />
 
       <div id="features" className="w-full block">

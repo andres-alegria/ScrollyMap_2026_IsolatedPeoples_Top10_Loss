@@ -14,6 +14,12 @@ gsap.registerPlugin(ScrollTrigger);
 const PANEL_W = 1200;
 const PANEL_SIZES = '(max-width: 999px) 92vw, 45vw';
 
+// One object for every section that sets no timings of its own. A fresh `{}`
+// default is a new object on each draw, and as a dependency of the effect
+// below it made nine of the ten sections tear down and rebuild their scroll
+// logic whenever any chapter entered or left.
+const NO_TIMINGS = {};
+
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const ramp = (p, from, to) => (to <= from ? (p >= to ? 1 : 0) : clamp01((p - from) / (to - from)));
 
@@ -63,7 +69,7 @@ const AreaReveal = ({
   country,
   chapter = {},
   panelLabels = {},
-  timings = {},
+  timings = NO_TIMINGS,
   dwell = 2.6,          // adjust: extra screen-heights each section holds
 }) => {
   const { rank, title, description } = chapter;
@@ -90,6 +96,7 @@ const AreaReveal = ({
       recedeFrom = 0.72,          // adjust: when the section starts giving way
       recedeTo = 1,               // adjust: when it has finished giving way
       fade = 0.45,                // adjust: how far it fades while giving way
+      lead = 0,                   // adjust: px of scroll this section runs ahead (see config.js)
     } = timings;
 
     // The runway, and the overlap that lets the next area climb over this one.
@@ -152,7 +159,7 @@ const AreaReveal = ({
       // moment it sticks its own top stops moving and would report no further
       // progress. The wrapper keeps scrolling the whole way.
       trigger: wrap || section,
-      start: 'top top',
+      start: lead ? `top top+=${lead}` : 'top top',
       end: () => `+=${window.innerHeight * (dwell + 1)}`,
       // No pin. See the note at the top of this file.
       scrub: true,

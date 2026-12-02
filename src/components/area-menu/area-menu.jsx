@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
  *
  * `items` come from the chapters carrying an `areaId`, in config order.
  */
-const AreaMenu = ({ items = [], showAfter, hideAt }) => {
+const AreaMenu = ({ items = [], showAfter, hideAt, lead = 0 }) => {
   const [visible, setVisible] = useState(false);
   const [currentId, setCurrentId] = useState(null);
   const barRef = useRef(null);
@@ -32,13 +32,14 @@ const AreaMenu = ({ items = [], showAfter, hideAt }) => {
 
     const st = ScrollTrigger.create({
       trigger: startEl,
-      start: 'bottom top',                       // adjust when the bar appears
-      ...(endEl ? { endTrigger: endEl, end: 'top top' } : { end: 'max' }),
+      // `lead` px of scroll early at both ends (see story.jsx)
+      start: `bottom top+=${lead}`,              // adjust when the bar appears
+      ...(endEl ? { endTrigger: endEl, end: `top top+=${lead}` } : { end: 'max' }),
       onToggle: (self) => setVisible(self.isActive),
     });
 
     return () => st.kill();
-  }, [items.length, showAfter, hideAt]);
+  }, [items.length, showAfter, hideAt, lead]);
 
   // Which area the reader is in, worked out from geometry rather than from the
   // app's currentChapterId. That value is a chapter *transition* signal — the

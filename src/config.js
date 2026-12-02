@@ -92,15 +92,32 @@ export default {
     // fade-out from the bottom — and the fade began fifteen pixels before the
     // reveal finished, which capped the globe at four fifths: it never once
     // reached full strength.
-    { reveal: { trigger: 'chapter 06', start: 'top 90%', end: 'top 55%' },
-      fadeOut: { trigger: 'chapter 06', start: 'top top-=600', end: 'top top-=900' } },
+    //
+    // THE 160px LEAD. Every offset from chapter 06 to the first ranked area,
+    // the jump bar's two ends and section #1 run 160px of scroll ahead of the
+    // edge they name. It is written out wherever it applies: '+=160' here and
+    // in the globe keyframes of chapter 06 and Top 10, `lead` on Top 1 and on
+    // the jump bar in story.jsx.
+    //
+    // It used to happen by accident. Chapter 06 gained a 160px margin at the
+    // reader's first scroll, after these positions had been measured, so on a
+    // fast connection everything here fired 160px early; on a slow one, where
+    // the map loaded after that first scroll, nothing did. The piece was tuned
+    // by eye with the lead in force, so the lead is kept and now holds on
+    // every connection and after a window resize.
+    //
+    //   reveal   'top 90%' and 'top 55%', each 160px sooner
+    //   fadeOut  600px and 900px past the top, each 160px sooner
+    { reveal: { trigger: 'chapter 06', start: 'top 90%+=160', end: 'top 55%+=160' },
+      fadeOut: { trigger: 'chapter 06', start: 'top top-=440', end: 'top top-=740' } },
   ],
 
   // Which chapter gets the larger centred frame (see .map-container--finale).
   // Switched on in the gap between the first globe's fade-out and the second's
   // rise, with margin either side: the frame resize is a jump in the sphere's
   // size, so it has to happen while nothing is on screen to see it.
-  globeFinale: { trigger: 'chapter 06', start: 'top 95%' },
+  // Both ends carry the 160px lead described above globeWindows.
+  globeFinale: { trigger: 'chapter 06', start: 'top 95%+=160', end: 'bottom top+=160' },
 
   globeAtmosphere: {
     // mapbox-gl creates its WebGL context with alpha:true, so a transparent
@@ -312,7 +329,8 @@ export default {
       // the reveal lands on a finished view rather than on a move in progress.
       globe: {
         center: [-62.0, -12.0], zoom: 1.18,
-        start: 'top bottom', end: 'top 80%',
+        // with the 160px lead (see the note above globeWindows)
+        start: 'top bottom+=160', end: 'top 80%+=160',
         legend: 'The 10 lands with the largest share of forest lost',
         layers: { centroids: 0, 'centroids-label': 0, 'centroids top 10': 0,
                   'ranked-ten': 0.9, 'chapter-focus': 0 },
@@ -343,7 +361,8 @@ export default {
         zoom: 5,                             // adjust closing zoom depth
         pitch: 45,                           // adjust closing tilt
         bearing: -25,                        // adjust closing rotation
-        start: 'top bottom', end: 'top top',
+        // with the 160px lead (see the note above globeWindows)
+        start: 'top bottom+=160', end: 'top top+=160',
       },
       areaId: 10,
       // beat2/beat3 are the render script's numbering. Its beat1 was the 2000
@@ -588,7 +607,11 @@ export default {
       // tall and arrives from the bottom — so anything still showing above it
       // is a half-faded map standing over the closing line, which reads as a
       // mistake rather than as a crossfade.
-      timings: { fade: 1, recedeTo: 0.9 },
+      //
+      // `lead`: this section's crossfade and recede run 160px of scroll ahead
+      // of the other nine, as they did when the fade and recede above were
+      // tuned (see the note on the 160px lead above globeWindows).
+      timings: { fade: 1, recedeTo: 0.9, lead: 160 },
       // first-level division and country: the locator caption joins them,
       // the menu bar uses the country on its own
       adm1: 'Maranhão',

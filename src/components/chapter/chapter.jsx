@@ -192,7 +192,14 @@ const StageComponent = isStage ? STAGES[stage] : null;
   // moving the card 160px down mid-session. Those chapters drive the globe's
   // timing, which cannot be tuned against a position that shifts. They carry
   // their own band padding and sit in a 120vh step, so they don't need it.
-  const extraHeight = !card && chapterHeight && chapterHeight < 400 ? 'my-40' : '';
+  //
+  // A globe-only chapter is empty, so it is always short: it takes the margin
+  // from the first draw. Left to the measurement it got it one draw late, at
+  // the reader's first scroll, and everything below it then moved down 160px
+  // under scroll positions that had already been measured. Which positions
+  // were measured before and which after depended on whether the map had
+  // loaded yet, so fast and slow connections saw two different timings.
+  const extraHeight = !card && (globeOnly || (chapterHeight && chapterHeight < 400)) ? 'my-40' : '';
 
   return (
   <div id={id} className={cx(classList, isStage || card ? "w-full" : ALIGNMENTS[alignment])}>
