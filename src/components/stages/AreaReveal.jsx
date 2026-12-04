@@ -199,12 +199,6 @@ const AreaReveal = ({
 
   return (
     <section className="area-section" ref={sectionRef}>
-      <h3 className="area-section__title font-lora">
-        {rank && <span className="area-section__rank">{rank}</span>}
-        <span className="area-section__name">{title || ''}</span>
-        {place && <span className="area-section__place">({place})</span>}
-      </h3>
-
       <div className="area-section__body">
         <div className="area-section__panel">
           <div className="area-reveal__frame" ref={frameRef}>
@@ -241,6 +235,18 @@ const AreaReveal = ({
         </div>
 
         <div className="area-section__card">
+          {/* The heading sits in this column rather than across the top of
+              the section. Above the map it cost 113px of the section's
+              height, and because the section is exactly one viewport tall
+              with its content centred, that pushed the map's lower edge off
+              the bottom of the frame wherever the host page's header had
+              pushed the frame down. Here it costs nothing: the column was
+              the shorter of the two. */}
+          <h3 className="area-section__title font-lora">
+            {rank && <span className="area-section__rank">{rank}</span>}
+            <span className="area-section__name">{title || ''}</span>
+            {place && <span className="area-section__place">({place})</span>}
+          </h3>
           <BeatIndicator
             ref={indRef}
             beats={panelLabels.beats || []}
