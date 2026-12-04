@@ -77,9 +77,28 @@ const BeatIndicator = forwardRef(({ beats = [], note, idleColor = '#6b7672' }, r
     const track = trackRef.current;
     if (!track) return;
     const t0 = track.getBoundingClientRect();
+    // getBoundingClientRect reports the VISUAL rect, so any transform on an
+    // ancestor scales it — and AreaReveal scales the whole section down as it
+    // recedes under the next one. A re-measure landing in that moment (a
+    // window resize changes the labels' size, which is what wakes the
+    // observer) recorded slots a tenth too small, the box came up short of
+    // its own text, and nothing measured again to put it right.
+    //
+    // offsetWidth is the layout width, untouched by transforms, so the ratio
+    // between the two is whatever scale is in force. Dividing it out puts the
+    // slots back in layout units, which is the space the box's own transform
+    // is applied in. Guarded: mid-fade the rect can be zero, and a bad ratio
+    // would be worse than none.
+    const ratio = track.offsetWidth > 0 ? t0.width / track.offsetWidth : 1;
+    const s = Number.isFinite(ratio) && ratio > 0.05 ? ratio : 1;
     slots.current = itemRefs.current.filter(Boolean).map((el) => {
       const r = el.getBoundingClientRect();
-      return { x: r.left - t0.left, y: r.top - t0.top, w: r.width, h: r.height };
+      return {
+        x: (r.left - t0.left) / s,
+        y: (r.top - t0.top) / s,
+        w: r.width / s,
+        h: r.height / s,
+      };
     });
     apply(lastP.current);
   }, [apply]);
