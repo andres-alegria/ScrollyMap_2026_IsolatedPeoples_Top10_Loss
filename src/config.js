@@ -11,7 +11,7 @@ export default {
     title: 'Forests at the Edge',
     subtitle:
       "Tracking tree cover loss across isolated tribal lands worldwide. These are the 10 lands with the largest share of tree loss in tropical moist forests.",
-    date: '3 Dec 2026',
+    date: '8 Dec 2026',
     // The intro collage, assembled from individual elements over the paper
     // ground. Positions are percentages of the viewport and are the knob for
     // arranging this — nothing in the components hard-codes a layout.
