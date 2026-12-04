@@ -171,9 +171,12 @@
   text-indent: 0;
 }
 
+/* No weight or colour of its own. The label and the figure after it are one
+   sentence and are set as one: a block of two lines does not need three type
+   treatments in it. It was 600 and --ink-soft. */
 .area-facts__label {
-  font-weight: 600;
-  color: var(--ink-soft);                          /* adjust label colour */
+  font-weight: 400;
+  color: inherit;
 }
 
 @media (max-width: 820px) {
