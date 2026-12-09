@@ -162,6 +162,9 @@ a:visited {
   font-size: 1.0625rem;                // adjust bar text size
   font-weight: 600;
   line-height: 1.3;
+  // The captions run long enough to wrap on two lines; balanced, they break
+  // into two even lines instead of leaving one word stranded on the second.
+  text-wrap: balance;
   pointer-events: none;
 }
 

@@ -241,7 +241,7 @@ export default {
       globe: {
         center: [78.0, 2.0], zoom: 1.08, spin: 'east',
         start: 'top bottom-=10%', end: 'top 25%',
-        legend: 'Indigenous and protected lands in Asia',
+        legend: 'Voluntary isolated peoples in Indigenous and protected lands',
         layers: { centroids: 0.9, 'centroids-label': 0, 'centroids top 10': 0,
                   'ranked-ten': 0, 'chapter-focus': 0 },
       },
@@ -267,7 +267,7 @@ export default {
       globe: {
         center: [-60.0, -14.0], zoom: 1.08, spin: 'east',
         start: 'top bottom-=10%', end: 'top 25%',
-        legend: 'Indigenous and protected lands in South America',
+        legend: 'Voluntary isolated peoples in Indigenous and protected lands',
         layers: { centroids: 0.9, 'centroids-label': 0, 'centroids top 10': 0,
                   'ranked-ten': 0, 'chapter-focus': 0 },
       },
@@ -292,7 +292,7 @@ export default {
       globe: {
         center: [-62.5, -9.0], zoom: 1.08,
         start: 'top bottom-=10%', end: 'top 25%',
-        legend: 'Indigenous and protected lands in South America',
+        legend: 'Voluntary isolated peoples in Indigenous and protected lands',
         layers: { centroids: 0.9, 'centroids-label': 0, 'centroids top 10': 0,
                   'ranked-ten': 0, 'chapter-focus': 0 },
       },
