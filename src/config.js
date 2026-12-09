@@ -754,14 +754,6 @@ export default {
       description: "<p>Mongabay could not include any lands in New Guinea, which includes the Indonesian half of West Papua and the country of Papua New Guinea, in its assessment due to lack of accurate data, mapping sources and the safety of isolated tribes.</p><p>In West Papua, there are currently between two and 10 \u201Ctruly uncontacted tribal groups\u201D in the rainforests, said Dorince Mehue, an AMAN campaigner for the Papua region.</p><p>Calculating the number of tribes living in voluntary isolation in West Papua is challenging due to geographic difficulties, restricted access for journalists and international humanitarian organizations and surrounding communities deliberately withholding information on isolated tribes to protect them from exploitation or external threats.</p><p>The primary forests they depend on face multiple threats. This threatens the survival and culture of uncontacted tribes in West Papua, according to Mehue.</p><p>\u201CThey face the expansion of extractive industries,\u201D she told Mongabay. \u201COf hundreds of thousands of hectares of customary forests turned into monopolistic oil palm plantations and agribusiness projects. Nickel mining activities on small islands such as Gag Island in Raja Ampat, as well as commercial logging, are clearing primary forests.\u201D</p><p>The ongoing armed conflict, security forces and armed civilian groups have forced thousands of residents of remote villages to flee into the forest, Mehue said.</p>",
     },
 
-    /* TEMPORARILY REMOVED, Dec. 3, 2026 — the companion story is not published
-       yet, so the card has nowhere to send anyone. Delete this comment's two
-       fences to put it back, and replace the href placeholder below with the
-       published link at the same time. Nothing else has to change: the
-       component, its stylesheet, its registry entry and the three collage
-       files in public/companion are all still here and are inert without this
-       chapter.
-
     // The hand-off to the companion story. After the last land, before the
     // credits. The intact piece carries the mirror of this card pointing back
     // here, so the two stories hand off to each other.
@@ -769,13 +761,13 @@ export default {
       id: 'companion',
       type: 'stage',
       stage: 'CompanionCard',
-      // PLACEHOLDER — the intact piece has no deployed address yet (no Vercel
-      // deployment on its repo). Swap this for the published link when there
-      // is one.
-      href: '#companion-story-url-pending',
+      href: 'https://news.mongabay.com/custom-story/2026/12/analysis-finds-10-lands-used-by-uncontacted-peoples-with-the-most-intact-primary-forests/',
       eyebrow: 'The companion story',
-      // PLACEHOLDER — "Where the Forest Holds" is a working title, not the
-      // desk's. If it changes, this is one of the places it has to change.
+      // The display title the companion piece carries inside its own story, so
+      // a reader who follows this card arrives at a page headed the same way.
+      // The WordPress headline on that post is longer and different — "Analysis
+      // finds 10 lands used by uncontacted peoples with the most intact primary
+      // forests" — and the short line is the deliberate choice here.
       heading: 'Where the Forest Holds',
       deck: 'Explore the 10 lands inhabited by voluntarily isolated peoples with the '
           + 'lowest primary forest loss in the humid tropics.',
@@ -813,6 +805,5 @@ export default {
            + 'a Machiguenga girl, printed as halftones and banded in green.',
       },
     },
-    */
   ],
 };
