@@ -9,11 +9,22 @@ import './CompanionCard.css';
  * pointing back here, so the two stories hand off to each other. Art on one
  * side, a short block of copy on the other, the whole thing one link.
  *
- * `target="_top"` rather than `_blank`: this piece is meant to sit in a
- * Mongabay post inside an iframe, and a link left at its default would open
- * the companion story inside that frame — a 49-screen scrolly in a window a
- * few hundred pixels tall. `_top` takes it to the whole tab, which is what a
- * link in an article does. Outside an iframe it behaves as `_self`.
+ * `target="_blank"`, the same as every other outbound link in the piece.
+ *
+ * It was `_top` first, and the reasoning still holds in the abstract: the
+ * piece sits in an iframe in a Mongabay post, a link left at its default
+ * would open the companion story inside that frame — a 49-screen scrolly in
+ * a window a few hundred pixels tall — and taking over the whole tab is what
+ * a link in an article does.
+ *
+ * The published embed will not allow it. That frame is sandboxed without
+ * `allow-top-navigation-by-user-activation`, so the browser refuses the
+ * navigation, logs "Unsafe attempt to initiate navigation" to a console no
+ * reader has open, and the click does nothing whatever. Popups are permitted
+ * in the same frame, which is why the footer's social icons and the Mongabay
+ * logo — both `_blank` — have always worked from inside it. So the card opens
+ * a tab as they do. `_top` would read better if the embed ever stopped being
+ * sandboxed, but that is not ours to decide from inside the frame.
  *
  * Config (chapter keys; everything but title/description reaches this as a
  * stage prop):
@@ -49,7 +60,7 @@ const CompanionCard = ({
       <a
         className="companion__card"
         href={href}
-        target="_top"
+        target="_blank"
         rel="noopener"
         // The card is one link, so the art must not be announced twice and
         // the arrow must not be read at all.
