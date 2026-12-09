@@ -772,7 +772,7 @@ export default {
       deck: 'Explore the 10 lands inhabited by voluntarily isolated peoples with the '
           + 'lowest primary forest loss in the humid tropics.',
       meta: 'Maps and analysis \u00b7 2015\u20132025',
-      cta: 'Explore the interactive story',
+      cta: 'Explore the companion story',
       // A collage of the companion story's own intro pieces, arranged the way
       // that story arranges them: flat halftones overlapping on paper, each
       // placed in percentages of the box so it holds as the card reshapes.
